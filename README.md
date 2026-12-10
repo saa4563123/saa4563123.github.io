@@ -1,6 +1,13 @@
 # Seunghwan Lee — 개인 연구자 사이트
 
-GitHub Pages 정적 사이트입니다. 주소: https://saa4563123.github.io/
+GitHub Pages 정적 사이트입니다. 주소: https://seunghwan.kr/ (예전 주소 https://saa4563123.github.io/ 는 자동으로 넘어감)
+
+## 도메인 (seunghwan.kr)
+- 등록·DNS: hosting.kr (메가존). 네임서버 ns1~4.hosting.co.kr
+- DNS 레코드: `@` A 185.199.108.153 / .109.153 / .110.153 / .111.153 (GitHub Pages), `www` CNAME saa4563123.github.io
+- `_github-pages-challenge-saa4563123` TXT: GitHub 도메인 인증용 — **지우지 말 것** (다른 사람이 도메인을 가로채지 못하게 함)
+- 저장소의 `CNAME` 파일(내용: seunghwan.kr)이 연결 설정이므로 지우지 말 것
+- 도메인 만료: 2027-12-10 — 그 전에 hosting.kr 에서 연장
 디자인은 SER Lab 사이트(https://knut-serl.github.io/)와 같은 스타일을 따릅니다.
 
 ## 무엇을 어디서 고치나
