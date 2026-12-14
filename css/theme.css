@@ -9,4 +9,4 @@
      방문자 브라우저의 캐시는 최대 10분이면 풀리고, 바로 바꾸려면 HTML 의 ?v= 숫자를 올립니다.
    · 공통 뼈대는 style.css, 버건디는 그 위에 덮어쓰는 방식이라 classic 을 고르면 style.css 그대로입니다.
    ============================================================ */
-@import url("theme-burgundy.css?v=8");
+@import url("theme-burgundy.css?v=9");

@@ -44,6 +44,12 @@
   --cv-foot-body: #EAD2CF;
   --cv-foot-rule: #8B4543;
   --cv-foot-link: #FCF4F2;
+  /* 구분 배지: 진하게 칠함 = 내가 이끈 것(Team Leader·First Author, --cv-action), 테두리만 = 참여(Team Member·Co-author),
+     연한 색 = 분류(SCIE·KCI·JCR Q1), 초록 = 진행 중 프로젝트. 글자 대비는 모두 6:1 이상 */
+  --cv-sci-bg: #F1D6D3;  --cv-sci-ink: #8A1619;    /* SCIE */
+  --cv-kci-bg: #CFE9DC;  --cv-kci-ink: #11533F;    /* KCI */
+  --cv-q1-bg: #F6E4B8;   --cv-q1-ink: #6B4704;     /* JCR Q1 */
+  --cv-live-bg: #D6EEDE; --cv-live-ink: #135C33;   /* Ongoing */
   --cv-kr: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
   --cv-serif: "CV Lora", "Lora", Georgia, var(--cv-kr);
   --cv-sans: "CV DM Sans", "DM Sans", var(--cv-kr);
@@ -182,8 +188,12 @@ footer.site a:focus-visible, .lightbox .x:focus-visible { outline-color: #fff; }
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
 }
 #project-cards .meta { font-size: .75rem; letter-spacing: .5px; }
-#project-list .meta .msep, #project-list .meta .on .dot { display: none; }   /* "· ●" 는 숨기고 "Ongoing" 글자만 오른쪽에 */
-#project-list .meta .on { margin-left: auto; color: var(--cv-link); }
+#project-list .meta .msep { display: none; }   /* "·" 는 숨기고 Ongoing 은 오른쪽 초록 배지로 */
+#project-list .meta .on {
+  margin-left: auto; padding: 1px 8px 0; border: 1px solid transparent; border-radius: 3px;   /* 글줄 높이 안에 들어가게 — 옆 카드와 제목 높이 맞춤 */
+  background: var(--cv-live-bg); color: var(--cv-live-ink); font-size: .6875rem; line-height: 1.4; letter-spacing: .6px; white-space: nowrap;
+}
+#project-list .meta .on .dot { font-size: .85em; }
 #project-cards .proj h3, #project-list .proj h3 {
   color: var(--cv-title); font: 700 1.3125rem/1.381 var(--cv-serif); margin: 11px 0 14px; letter-spacing: -.46px;
   text-wrap: pretty;
@@ -273,7 +283,7 @@ footer.site a:focus-visible, .lightbox .x:focus-visible { outline-color: #fff; }
 }
 /* 수상 한 줄: 왼쪽 열 = 연도·범위 / 오른쪽 = 상 이름 · 역할, 대회명, 수여 기관 */
 .prof dl dd.award-row {
-  display: grid; grid-template-columns: 157px auto minmax(0, 1fr); gap: 1px 0; align-items: baseline;
+  display: grid; grid-template-columns: 157px auto 1fr; gap: 1px 0; align-items: baseline;   /* 셋째 칸(역할 배지)은 배지 폭보다 좁아지지 않음 */
   margin: 0; padding: 17px 0 18px; border: 0;
 }
 .prof dl dd.award-row + dd.award-row { margin-top: 0; border-top: 1px solid var(--cv-rule); }
@@ -290,10 +300,13 @@ footer.site a:focus-visible, .lightbox .x:focus-visible { outline-color: #fff; }
 .prof dl dd.award-row .award-tags .tag.aw-scope {
   grid-area: 2 / 1; color: var(--cv-muted); font: 400 .84375rem/1.55 var(--cv-sans);
 }
+/* 역할 배지: Team Leader(이름에 leader 가 들어가면 .lead) = 꽉 찬 버건디, 그 밖(Team Member 등) = 테두리만 */
 .prof dl dd.award-row .award-tags .tag.aw-role {
-  grid-area: 1 / 3; justify-self: start; color: var(--cv-link); font: 400 .875rem/1.6 var(--cv-sans);
+  grid-area: 1 / 3; justify-self: start; margin-left: 12px; padding: 2px 7px 1px;
+  border: 1px solid var(--cv-outline); border-radius: 3px; color: var(--cv-muted);
+  font: 700 .6875rem/1.45 var(--cv-sans); letter-spacing: .5px; text-transform: uppercase; white-space: nowrap;
 }
-.prof dl dd.award-row .award-tags .tag.aw-role::before { content: "·"; margin: 0 .65em; color: var(--cv-muted); }
+.prof dl dd.award-row .award-tags .tag.aw-role.lead { background: var(--cv-action); border-color: var(--cv-action); color: #fff; }
 .prof dl dd.award-row .aw-event { grid-area: 2 / 2 / auto / -1; color: var(--cv-body); font: 400 .98125rem/1.55 var(--cv-sans); }
 .prof dl dd.award-row .aw-by { grid-area: 3 / 2 / auto / -1; color: var(--cv-muted); font: 400 .84375rem/1.55 var(--cv-sans); }
 .prof dl dd.award-row .cert {
@@ -331,16 +344,24 @@ footer.site a:focus-visible, .lightbox .x:focus-visible { outline-color: #fff; }
   word-break: keep-all;   /* 한글은 단어 중간에서 줄을 바꾸지 않음 */
 }
 #pub-list .venue { display: block; margin: 7px 0 0; color: var(--cv-strong); font: italic 400 .99375rem/1.45 var(--cv-sans); }
-#pub-list .cv-pub-meta { display: block; margin-top: 5px; font-style: normal; }
-#pub-list .venue .bdg, #pub-list .venue .cites {
-  display: inline; margin: 0 .55em 0 0; padding: 0; border: 0; border-radius: 0; background: none;
-  color: var(--cv-muted); font: 700 .875rem/1.55 var(--cv-sans); letter-spacing: .04px; white-space: normal;
+/* 논문 배지: 색인은 연한 색(SCIE 버건디 / KCI 초록 / JCR Q1 금색), 저자는 First Author 꽉 찬 버건디 / Co-author 테두리만 */
+#pub-list .cv-pub-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-style: normal;
 }
-#pub-list .venue .bdg.top { color: var(--cv-link); }               /* JCR Q1 은 강조색으로 */
-#pub-list .venue a.cites { color: var(--cv-link); font-weight: 400; }
-#pub-list .bdg + .bdg::before, #pub-list .bdg + .cites::before {
-  content: "·"; margin-right: .55em; color: var(--cv-muted); font-weight: 400;
+#pub-list .venue .bdg {
+  display: inline-block; margin: 0; padding: 2px 7px 1px; border: 1px solid transparent; border-radius: 3px;
+  background: var(--cv-tint); color: var(--cv-muted);
+  font: 700 .6875rem/1.45 var(--cv-sans); letter-spacing: .5px; text-transform: uppercase; white-space: nowrap;
 }
+#pub-list .venue .bdg.sci { background: var(--cv-sci-bg); color: var(--cv-sci-ink); }
+#pub-list .venue .bdg.kci { background: var(--cv-kci-bg); color: var(--cv-kci-ink); }
+#pub-list .venue .bdg.top { background: var(--cv-q1-bg); color: var(--cv-q1-ink); }
+#pub-list .venue .bdg.first { background: var(--cv-action); color: #fff; }
+#pub-list .venue .bdg.co { background: transparent; border-color: var(--cv-outline); color: var(--cv-muted); }
+#pub-list .venue .cites {
+  margin: 0 0 0 4px; padding: 0; color: var(--cv-muted); font: 400 .875rem/1.55 var(--cv-sans); white-space: nowrap;
+}
+#pub-list .venue a.cites { color: var(--cv-link); }
 #pub-list .quick { gap: 6px 10px; align-items: baseline; margin: 19px 0 0; }
 #pub-list .quick a { padding: 0; background: none; border: 0; border-radius: 0; }
 #pub-list .quick a + a::before { content: "·"; margin-right: 10px; color: var(--cv-muted); font-weight: 400; }
@@ -395,7 +416,7 @@ footer.site .foot-sub { margin-top: 23px; padding-top: 21px; border-top: 1px sol
 @media (max-width: 960px) {
   .prof { grid-template-columns: 190px minmax(0, 1fr); gap: 30px; }
   .prof dl dd.dated, .prof dl dd.cv-skill { grid-template-columns: 122px minmax(0, 1fr); gap: 0 12px; }
-  .prof dl dd.award-row { grid-template-columns: 134px auto minmax(0, 1fr); gap: 1px 0; }
+  .prof dl dd.award-row { grid-template-columns: 134px auto 1fr; gap: 1px 0; }
   #project-cards.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-grid iframe { max-width: 580px; }
@@ -450,10 +471,9 @@ footer.site .foot-sub { margin-top: 23px; padding-top: 21px; border-top: 1px sol
   /* 수상: 첫 줄 "연도 · 범위 · 역할" → 상 이름 → 대회명 → 수여 기관 */
   .prof dl dd.award-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; padding: 15px 0 16px; }
   .prof dd.award-row > time,
-  .prof dl dd.award-row .award-tags .tag.aw-scope,
-  .prof dl dd.award-row .award-tags .tag.aw-role { order: 0; color: var(--cv-link); font: 700 .8125rem/1.6 var(--cv-sans); }
-  .prof dl dd.award-row .award-tags .tag.aw-scope::before,
-  .prof dl dd.award-row .award-tags .tag.aw-role::before { content: "·"; margin: 0 .7em; color: var(--cv-link); }
+  .prof dl dd.award-row .award-tags .tag.aw-scope { order: 0; color: var(--cv-link); font: 700 .8125rem/1.6 var(--cv-sans); }
+  .prof dl dd.award-row .award-tags .tag.aw-scope::before { content: "·"; margin: 0 .7em; color: var(--cv-link); }
+  .prof dl dd.award-row .award-tags .tag.aw-role { order: 0; margin-left: .7em; }
   .prof dl dd.award-row > div > b { order: 1; flex-basis: 100%; margin-top: 4px; }
   .prof dl dd.award-row .aw-event { order: 2; flex-basis: 100%; }
   .prof dl dd.award-row .aw-by { order: 3; flex-basis: 100%; }
@@ -497,4 +517,5 @@ footer.site .foot-sub { margin-top: 23px; padding-top: 21px; border-top: 1px sol
 @media (forced-colors: active) {
   .nav .in > ul li a.on { text-decoration: underline; }
   .hero .cta .btn { border: 1px solid ButtonText; }
+  #pub-list .venue .bdg, .prof dl dd.award-row .award-tags .tag.aw-role, #project-list .meta .on { border-color: CanvasText; }
 }

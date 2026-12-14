@@ -35,8 +35,8 @@ GitHub Pages 정적 사이트입니다. 주소: https://seunghwan.kr/ (예전 �
 
 ## 디자인 선택 (기존 / 교통대 버건디)
 - `css/theme.css` 맨 아래 `@import` 줄의 파일 이름만 바꾸면 여섯 페이지 전체가 바뀝니다. 방문자가 고르는 버튼은 없습니다.
-  - `@import url("theme-classic.css?v=8");` → 기존 디자인 (남색 머리글·파란 포인트, Inter)
-  - `@import url("theme-burgundy.css?v=8");` → 교통대 버건디 (옅은 홍백 머리글·버건디 제목과 푸터, Lora·DM Sans)
+  - `@import url("theme-classic.css?v=9");` → 기존 디자인 (남색 머리글·파란 포인트, Inter)
+  - `@import url("theme-burgundy.css?v=9");` → 교통대 버건디 (옅은 홍백 머리글·버건디 제목과 푸터, Lora·DM Sans)
 - 버건디는 `style.css` 위에 덮어쓰는 파일이라, 기존 디자인을 고르면 `style.css` 그대로 보입니다.
 - 버건디 글꼴은 `css/fonts/` (Lora, DM Sans — SIL Open Font License, 라이선스 원문 포함). 기존 디자인에서는 내려받지 않습니다.
 - HTML 에 붙은 `cv-*`, `ent`, `aw-*`, `plinks`, `kor` 클래스와 `js/common.js` 의 `m`·`msep`·`dot` span 은 버건디가 쓰는 표시입니다.
