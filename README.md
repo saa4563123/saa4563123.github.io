@@ -28,9 +28,21 @@ GitHub Pages 정적 사이트입니다. 주소: https://seunghwan.kr/ (예전 �
 | 프로필 사진 | `images/profile.png` 를 같은 이름으로 덮어쓰기 |
 | 메뉴 | `js/common.js` → `MENU` |
 | 푸터·공통 링크 | `js/common.js` 푸터 부분, `data/site-data.js` → `links` |
-| 색·글꼴 | `css/style.css` 맨 위 `:root` 변수 |
+| 디자인 전체 (기존 / 교통대 버건디) | `css/theme.css` 의 `@import` 한 줄 (아래 "디자인 선택") |
+| 색·글꼴 | 기존 디자인: `css/style.css` 맨 위 `:root` 변수 · 버건디: `css/theme-burgundy.css` 맨 위 `--cv-*` 변수 |
 
 목록이 비어 있으면 화면에 "Coming soon." 이 표시됩니다.
+
+## 디자인 선택 (기존 / 교통대 버건디)
+- `css/theme.css` 맨 아래 `@import` 줄의 파일 이름만 바꾸면 여섯 페이지 전체가 바뀝니다. 방문자가 고르는 버튼은 없습니다.
+  - `@import url("theme-classic.css?v=8");` → 기존 디자인 (남색 머리글·파란 포인트, Inter)
+  - `@import url("theme-burgundy.css?v=8");` → 교통대 버건디 (옅은 홍백 머리글·버건디 제목과 푸터, Lora·DM Sans)
+- 버건디는 `style.css` 위에 덮어쓰는 파일이라, 기존 디자인을 고르면 `style.css` 그대로 보입니다.
+- 버건디 글꼴은 `css/fonts/` (Lora, DM Sans — SIL Open Font License, 라이선스 원문 포함). 기존 디자인에서는 내려받지 않습니다.
+- HTML 에 붙은 `cv-*`, `ent`, `aw-*`, `plinks`, `kor` 클래스와 `js/common.js` 의 `m`·`msep`·`dot` span 은 버건디가 쓰는 표시입니다.
+  기존 디자인에서는 `style.css` 맨 아래 규칙이 예전과 같게 보이도록 처리하므로 지우지 마세요.
+  학력·경력 항목을 추가할 때는 첫 줄을 `<span class="ent">…</span>` 로 감싸면 버건디에서 굵은 제목으로 보입니다.
+- 시안 원본(GPT Astra, `Seunghwan-CV-Both-ClaudeCode.zip`)은 사이트에 올리지 않습니다.
 
 ## 논문 자동 반영 (구글 스칼라)
 - `.github/workflows/update-publications.yml` 이 **매일 06:17(KST)** `scripts/update_publications.py` 를 실행합니다.
@@ -46,5 +58,5 @@ GitHub Pages 정적 사이트입니다. 주소: https://seunghwan.kr/ (예전 �
 - 직접 실행: `python scripts/update_publications.py` (표준 라이브러리만 사용)
 
 ## 캐시 버전
-JS/CSS 를 바꾸면 모든 `.html` 의 `?v=N` 과 `js/common.js` 의 `ASSET_V` 를 같은 숫자로 올립니다.
+JS/CSS 를 바꾸면 모든 `.html` 의 `?v=N`, `js/common.js` 의 `ASSET_V`, `css/theme.css` 의 `@import` 안 `?v=N` 을 같은 숫자로 올립니다.
 (데이터·이미지만 바꿀 때는 그대로 둡니다.) 반영이 안 보이면 1~2분 후 Ctrl+F5.

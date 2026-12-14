@@ -6,7 +6,7 @@
 
 /* 캐시 갱신용 버전 문자열 — JS/CSS 를 고쳤는데 옛 내용이 보이면 숫자를 올리세요.
    (모든 HTML 안의 ?v=1 도 같은 숫자로 함께 올립니다.) */
-const ASSET_V = "?v=7";
+const ASSET_V = "?v=8";
 
 const MENU = [
   ["index.html", "Home"],
@@ -140,8 +140,10 @@ function researchRow(r, i) {
 
 /* ---- 프로젝트 카드 (Projects 페이지·홈) ---- */
 function projectCard(p, i) {
-  const meta = [p.year, p.program, p.status].filter(Boolean)
-    .map(m => m === "Ongoing" ? `<span class="on">● Ongoing</span>` : esc(m)).join(" · ");
+  // 보이는 글자는 "2026 · Advanced URP · ● Ongoing" 그대로. span 은 버건디 디자인이 Ongoing 만 오른쪽에 두려고 쓰는 표시
+  const plain = [p.year, p.program, p.status].filter(m => m && m !== "Ongoing").map(esc).join(" · ");
+  const on = [p.year, p.program, p.status].includes("Ongoing") ? `<span class="on"><span class="dot">● </span>Ongoing</span>` : "";
+  const meta = (plain ? `<span class="m">${plain}</span>` : "") + (plain && on ? `<span class="msep"> · </span>` : "") + on;
   const ext = u => /^https?:/.test(u) ? ` target="_blank" rel="noopener"` : "";
   return `
     <div class="card proj" id="project-${i + 1}">

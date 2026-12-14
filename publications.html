@@ -7,7 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/theme.css?v=8"><!-- 디자인 선택: css/theme.css 한 줄 -->
 </head>
 <body>
 
@@ -18,7 +19,7 @@
   </div>
 </section>
 
-<section class="sec" style="padding-top:20px">
+<section class="sec cv-publications">
   <div class="wrap pubw">
     <div id="pub-list"></div>
     <div id="pat-list"></div>
@@ -26,9 +27,9 @@
 </section>
 
 <!-- publications.js = 구글 스칼라에서 매일 자동으로 받아 오는 목록 (직접 고치지 않음) -->
-<script src="data/publications.js?v=7"></script>
-<script src="data/site-data.js?v=7"></script>
-<script src="js/common.js?v=7"></script>
+<script src="data/publications.js?v=8"></script>
+<script src="data/site-data.js?v=8"></script>
+<script src="js/common.js?v=8"></script>
 <script>
 "use strict";
 // 논문 = 구글 스칼라 자동 목록 + data/site-data.js 의 papers (합치는 규칙은 js/common.js 의 allPapers)
@@ -50,15 +51,16 @@ const item = w => {
   const cites = w.cites
     ? (w.citesUrl ? `<a class="cites" ${ext(w.citesUrl)}>Cited by ${w.cites}</a>` : `<span class="cites">Cited by ${w.cites}</span>`)
     : "";
+  const meta = paperBadges(w) + cites;   // 배지 + 인용 수 (버건디 디자인은 학술지 아래 한 줄로)
   return `
   <div class="item">
     <div class="num">[${w._no}]</div>
     <div>
       <div class="title">${main ? `<a ${ext(main)}>${esc(w.title)}</a>` : esc(w.title)}</div>
-      ${w.titleKo ? `<div class="authors">${esc(w.titleKo)}</div>` : ""}
+      ${w.titleKo ? `<div class="authors cv-ko-title" lang="ko">${esc(w.titleKo)}</div>` : ""}
       <div class="authors">${boldMe(w.authors)}</div>
       <div class="venue">${[w.venue, w.year].filter(Boolean).map(esc).join(", ")}
-        ${paperBadges(w)}${cites}</div>
+        ${meta ? `<span class="cv-pub-meta">${meta}</span>` : ""}</div>
       ${quick ? `<div class="quick">${quick}</div>` : ""}
     </div>
   </div>`;

@@ -1,6 +1,7 @@
 /* ============================================================
    Seunghwan Lee — 개인 연구자 사이트 공용 스타일시트 (SER Lab 사이트와 같은 디자인)
    색상·폰트를 바꾸려면 아래 :root 변수만 수정하면 전체에 반영됩니다.
+   디자인 전체(기존 / 교통대 버건디) 선택은 css/theme.css 의 한 줄에서 합니다.
    ============================================================ */
 :root {
   --ink: #16202c;          /* 본문 글자색 */
@@ -362,3 +363,14 @@ footer.site .foot-sub p { margin-top: 6px; }
   background: rgba(255,255,255,0.12); border-radius: 50%; width: 44px; height: 44px; font-size: 18px;
 }
 .lightbox .x:hover { background: rgba(255,255,255,0.28); }
+
+/* ============================================================
+   디자인 스위치용 표시 (css/theme.css 참고)
+   HTML 에 버건디 디자인이 쓰는 클래스(cv-*, ent, aw-*, plinks, kor)를 덧붙였습니다.
+   아래 규칙은 기존 디자인에서 그 클래스들이 예전과 똑같이 보이게 하는 것입니다.
+   ============================================================ */
+.sec.cv-publications { padding-top: 20px; }                                /* 예전 인라인 style="padding-top:20px" */
+.prof h3 .kor { font-weight: 400; color: var(--sub); font-size: 17px; }    /* 예전 인라인 스타일 */
+.prof .plinks { font-size: 14.5px; color: var(--sub); }                    /* 예전 인라인 스타일 */
+.prof dd .ent, .prof dd .aw-sep, .prof dd .aw-event { color: inherit; }    /* 회색 span 규칙(.prof dd span)에서 제외 */
+.pubw .cv-pub-meta { display: contents; }                                  /* 논문 배지 묶음 — 묶지 않은 것처럼 */

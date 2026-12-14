@@ -7,7 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/theme.css?v=8"><!-- 디자인 선택: css/theme.css 한 줄 -->
 </head>
 <body>
 
@@ -25,15 +26,16 @@
       <img class="photo" src="images/profile.png" alt="Seunghwan Lee"
            onerror="this.outerHTML='<div class=photo>SL</div>'">
       <div>
-        <h3>Seunghwan Lee <span style="font-weight:400;color:var(--sub);font-size:17px">(이승환)</span></h3>
-        <div class="role">B.S.–M.S. Combined Program Student<br>
-          Soft Electronics &amp; Robotics Lab. · Korea National University of Transportation</div>
-        <p style="font-size:14.5px;color:var(--sub)">
+        <h3>Seunghwan Lee <span class="kor">(이승환)</span></h3>
+        <div class="role"><span class="cv-program">B.S.–M.S. Combined Program Student</span><br class="cv-org-break">
+          <span class="cv-org">Soft Electronics &amp; Robotics Lab. · Korea National University of Transportation</span></div>
+        <p class="plinks">
           <a href="mailto:saa4563123@naver.com">saa4563123@naver.com</a> ·
           <a href="https://github.com/saa4563123" target="_blank" rel="noopener">GitHub</a> ·
           <a href="https://scholar.google.com/citations?user=Gwwt5F8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
         </p>
-        <!-- 항목 추가: <dd class="dated"><time>기간</time><div>내용<br><span>회색 보조 설명</span></div></dd> 한 줄을 복사해서 고치면 됩니다 -->
+        <!-- 항목 추가: <dd class="dated"><time>기간</time><div><span class="ent">내용</span><br><span>회색 보조 설명</span></div></dd> 한 줄을 복사해서 고치면 됩니다
+             (class="ent" = 첫 줄 표시. 버건디 디자인에서 굵게 보이고, 기존 디자인에서는 예전과 같음) -->
         <dl>
           <dt>Research Interests</dt>
           <!-- 키워드 하나 = <span class="chip">...</span> -->
@@ -45,21 +47,21 @@
           </dd>
 
           <dt>Education</dt>
-          <dd class="dated"><time>2027.09–2029.02</time><div>M.S. in Electronic Engineering, Korea National University of Transportation <span>(expected)</span><br>
+          <dd class="dated"><time>2027.09–2029.02</time><div><span class="ent">M.S. in Electronic Engineering, Korea National University of Transportation <span>(expected)</span></span><br>
             <span>B.S.–M.S. Combined Program · Advisor: <a href="https://www.dawankim.com" target="_blank" rel="noopener">Prof. Da Wan Kim</a>, Soft Electronics &amp; Robotics Lab.</span></div></dd>
-          <dd class="dated"><time>2022.03–2027.08</time><div>B.S. in Electronic Engineering, Korea National University of Transportation <span>(expected)</span><br>
+          <dd class="dated"><time>2022.03–2027.08</time><div><span class="ent">B.S. in Electronic Engineering, Korea National University of Transportation <span>(expected)</span></span><br>
             <span>Micro-degrees: Smart Drone · Sensor Materials &amp; Components · Robotics AI</span><br>
             <span>Selected for the B.S.–M.S. Combined Program in 2026.09 (6th semester)</span></div></dd>
-          <dd class="dated"><time>2024–2025</time><div>Military Service, Republic of Korea Air Force<br>
+          <dd class="dated"><time>2024–2025</time><div><span class="ent">Military Service, Republic of Korea Air Force</span><br>
             <span>Aircraft Armament Systems Specialist, KF-16</span></div></dd>
 
           <dt>Experience</dt>
-          <dd class="dated"><time>2026.03–Present</time><div>Website Administrator, <a href="https://knut-serl.github.io/" target="_blank" rel="noopener">SER Lab website</a></div></dd>
-          <dd class="dated"><time>2023.03–Present</time><div>Undergraduate Researcher, Soft Electronics &amp; Robotics Lab., Korea National University of Transportation<br>
+          <dd class="dated"><time>2026.03–Present</time><div><span class="ent">Website Administrator, <a href="https://knut-serl.github.io/" target="_blank" rel="noopener">SER Lab website</a></span></div></dd>
+          <dd class="dated"><time>2023.03–Present</time><div><span class="ent">Undergraduate Researcher, Soft Electronics &amp; Robotics Lab., Korea National University of Transportation</span><br>
             <span>On leave for military service, 2024–2025</span></div></dd>
-          <dd class="dated"><time>2023.03–2024.02</time><div>Instructor, <a href="https://idf.ut.ac.kr" target="_blank" rel="noopener">IDF (Idea Dream Factory)</a>, Korea National University of Transportation<br>
+          <dd class="dated"><time>2023.03–2024.02</time><div><span class="ent">Instructor, <a href="https://idf.ut.ac.kr" target="_blank" rel="noopener">IDF (Idea Dream Factory)</a>, Korea National University of Transportation</span><br>
             <span>In charge of 3D printers (FDM, resin) and laser cutters</span></div></dd>
-          <dd class="dated"><time>2023</time><div>Vice President, National University Rocketry Association (NURA)<br>
+          <dd class="dated"><time>2023</time><div><span class="ent">Vice President, National University Rocketry Association (NURA)</span><br>
             <span>전국대학교로켓연합회</span></div></dd>
 
           <dt>Research Projects</dt>
@@ -75,30 +77,31 @@
           -->
 
           <dt>Skills</dt>
-          <dd><b>Programming:</b> C++, C#, Python</dd>
-          <dd><b>Robot Control:</b> Low-level robot control in ROS 2</dd>
-          <dd><b>Robots:</b> Universal Robots UR3 manipulator, Unitree GO2 quadruped</dd>
+          <dd class="cv-skill"><b>Programming:</b> C++, C#, Python</dd>
+          <dd class="cv-skill"><b>Robot Control:</b> Low-level robot control in ROS 2</dd>
+          <dd class="cv-skill"><b>Robots:</b> Universal Robots UR3 manipulator, Unitree GO2 quadruped</dd>
         </dl>
       </div>
     </div>
   </div>
 </section>
 
-<script src="data/site-data.js?v=7"></script>
-<script src="js/common.js?v=7"></script>
+<script src="data/site-data.js?v=8"></script>
+<script src="js/common.js?v=8"></script>
 <script>
 "use strict";
 // 수상 = data/site-data.js 의 awards (연도 내림차순, 같은 해는 적힌 순서)
+// aw-* 클래스: 버건디 디자인이 연도·범위 / 상 이름·역할 / 대회명 / 수여 기관으로 나눠 배치할 때 쓰는 표시
 const A = window.SITE.awards || [];
 if (A.length) {
   const nat = A.filter(a => a.scope === "National").length;
   const rows = [...A].map((a, i) => ({ a, i })).sort((x, y) => y.a.year - x.a.year || x.i - y.i).map(({ a }) => `
     <dd class="dated award-row"><time>${a.year}</time><div>
-      <b>${esc(a.prize)}</b>, ${esc(a.event)}<span class="award-tags">${
-        a.scope ? `<span class="tag ${a.scope === "National" ? "nat" : ""}">${esc(a.scope)}</span>` : ""}${
-        a.role ? `<span class="tag ${/leader/i.test(a.role) ? "lead" : ""}">${esc(a.role)}</span>` : ""}${
+      <b>${esc(a.prize)}</b><span class="aw-sep">, </span><span class="aw-event">${esc(a.event)}</span><span class="award-tags">${
+        a.scope ? `<span class="tag aw-scope ${a.scope === "National" ? "nat" : ""}">${esc(a.scope)}</span>` : ""}${
+        a.role ? `<span class="tag aw-role ${/leader/i.test(a.role) ? "lead" : ""}">${esc(a.role)}</span>` : ""}${
         a.image ? `<button class="cert" type="button" data-src="${encodeURI(a.image)}" data-cap="${esc(a.prize + ", " + a.event)}">Certificate</button>` : ""}</span><br>
-      <span>${esc(a.by)}</span></div></dd>`).join("");
+      <span class="aw-by">${esc(a.by)}</span></div></dd>`).join("");
   document.getElementById("awards").outerHTML =
     `<dd class="award-sum"><span>${A.length} awards · ${nat} national</span></dd>` + rows;
 
